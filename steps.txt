@@ -1,0 +1,68 @@
+DYNAMODB LAB EXAM – COMPLETE STEPS (NEW PC)
+
+1. OPEN TERMINAL IN LAB PC
+
+2. CONFIGURE AWS (VERY IMPORTANT)
+   Run:
+   aws configure
+
+Enter:
+Access Key ID: <your access key>
+Secret Access Key: <your secret key>
+Default region: us-east-1
+Default output: json
+
+3. CLONE YOUR PROJECT
+   git clone <your-github-repo-link>
+   cd dynamodb_lab
+
+4. SETUP NODE
+   cd node
+   npm install
+
+5. SETUP GO
+   cd ..
+   cd go
+   go mod tidy
+
+6. RUN CREATE TABLE (GO)
+   go run create_table.go
+
+7. WAIT
+   Open AWS Console → DynamoDB → Tables
+   Wait until table status becomes ACTIVE
+
+8. RUN UPDATE (INSERT + MODIFY)
+   go run update_item.go
+
+9. VERIFY DATA
+   Go to AWS Console → DynamoDB → Tables → Students → Explore table items
+   Check:
+   ID = 1
+   Name = Rupsika
+
+10. RUN DELETE
+    go run delete_table.go
+
+11. VERIFY DELETE
+    Refresh AWS Console → Table should be removed
+
+12. NODE EXECUTION (OPTIONAL SECOND PART)
+    cd ..
+    cd node
+
+node createTable.js
+(wait until ACTIVE in AWS)
+
+node updateItem.js
+(check data in AWS)
+
+node deleteTable.js
+
+13. IMPORTANT NOTES
+    Always run aws configure in new PC
+    Use same region everywhere (us-east-1)
+    Wait until table is ACTIVE before update
+    If table already exists, delete or use different name
+
+END
